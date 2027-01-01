@@ -205,8 +205,7 @@ class EMMDiTPipeline(DiffusionPipeline):
             deprecate("mask_feature", "1.0.0", deprecation_message, standard_warn=False)
 
         if device is None:
-            device = 'cuda'
-        #     device = self._execution_device
+            device = self._execution_device
 
 
         if prompt is not None and isinstance(prompt, str):
@@ -685,8 +684,7 @@ class EMMDiTPipeline(DiffusionPipeline):
         else:
             batch_size = prompt_embeds.shape[0]
 
-        # device = self._execution_device
-        device = torch.device('cuda')
+        device = self._execution_device
        
 
 
