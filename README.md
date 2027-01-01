@@ -107,6 +107,19 @@ prompt = 'A hot air balloon in the shape of a heart grand canyon'
 images = pipe(prompt=prompt, width=resolution, height=resolution, num_inference_steps=20, guidance_scale=4.5).images
 ```
 
+#### Full-step Model with the Plus LoRA
+
+[Nitro-E-Plus-512px-LoRA](https://huggingface.co/Lucasgitguy-co/Nitro-E-Plus-512px-LoRA) continues from AMD's GRPO LoRA and follows prompts about colours and positions better. Load it instead of the GRPO LoRA:
+
+```python
+pipe = init_pipe(device, dtype, 512, repo_name='amd/Nitro-E', ckpt_name='Nitro-E-512px.safetensors',
+                 lora='Lucasgitguy-co/Nitro-E-Plus-512px-LoRA')
+```
+
+In one short test on 237 prompts it passed 155, against 127 for the GRPO LoRA. 30 of those prompts were also training captions. On the 100 position and two-colour prompts, which had no overlap, it passed 51 against 32. The model card has the details and limits.
+
+To train it again on [Modal](https://modal.com): `modal run posttrain/cloud.py`. This prepares the pictures on a CPU machine and then uses an A10 for about 10 minutes.
+
 #### Distilled Model
 
 ```python
